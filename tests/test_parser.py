@@ -196,10 +196,11 @@ class TestGGUFReader:
         assert info["model_family"] == "Llama"
 
     def test_all_quantization_types_known(self):
-        """Verify all documented file type values have names."""
+        """Verify all llama_ftype values have names."""
         expected_types = [
             0, 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
-            26, 27, 28, 29, 30, 31, 32, 33, 36, 37, 38, 39,
+            19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32,
+            36, 37,
         ]
         for ft in expected_types:
             assert ft in FILE_TYPE_NAMES, f"File type {ft} not in FILE_TYPE_NAMES"
@@ -211,6 +212,39 @@ class TestGGUFReader:
 
         info = GGUFReader(path).parse()
         assert info["version"] == 2
+
+    def test_truncated_header(self, tmp_path: Path):
+        """Gracefully handle a header that's cut off mid-metadata."""
+        kv = [
+            _pack_kv_string("general.architecture", "llama"),
+            _pack_kv_uint32("llama.context_length", 131072),
+        ]
+        data = build_gguf(version=3, tensor_count=10, kv_pairs=kv)
+        # Truncate mid-way through the second KV pair
+        truncated = data[:len(data) - 5]
+        path = write_gguf(tmp_path, truncated)
+
+        # Should still parse the first KV pair successfully
+        info = GGUFReader(path).parse()
+        assert info["architecture"] == "llama"
+        # The second KV pair may or may not be present depending on
+        # exactly where the truncation happened
+
+    def test_empty_file(self, tmp_path: Path):
+        """Reject an empty file."""
+        path = tmp_path / "empty.gguf"
+        path.write_bytes(b"")
+
+        with pytest.raises(GGUFError):
+            GGUFReader(path).parse()
+
+    def test_too_short_for_header(self, tmp_path: Path):
+        """Reject a file shorter than the minimum GGUF header."""
+        path = tmp_path / "short.gguf"
+        path.write_bytes(b"GGUF")  # magic only, no version/counts
+
+        with pytest.raises(GGUFError):
+            GGUFReader(path).parse()
 
     def test_multiple_architectures(self, tmp_path: Path):
         """Parse architecture-specific keys for non-llama models."""

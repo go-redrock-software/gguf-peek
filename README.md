@@ -7,6 +7,14 @@ A command-line tool that inspects GGUF model files on disk and reports useful me
 ## Install
 
 ```bash
+pip install gguf-peek
+```
+
+Or from source:
+
+```bash
+git clone https://github.com/OWNER/gguf-peek.git
+cd gguf-peek
 pip install -e .
 ```
 

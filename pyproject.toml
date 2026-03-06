@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=68.0", "wheel"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "gguf-peek"
@@ -17,6 +17,10 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Utilities",
 ]
+
+[project.urls]
+Homepage = "https://github.com/OWNER/gguf-peek"
+Repository = "https://github.com/OWNER/gguf-peek"
 
 [project.scripts]
 gguf-peek = "gguf_peek.cli:main"

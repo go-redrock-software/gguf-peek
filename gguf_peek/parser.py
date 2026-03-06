@@ -22,7 +22,8 @@ GGUF_TYPE_UINT64 = 10
 GGUF_TYPE_INT64 = 11
 GGUF_TYPE_FLOAT64 = 12
 
-# File type (quantization) enum — maps integer to human-readable name
+# File type (quantization) enum — maps general.file_type integer to name.
+# Values from llama_ftype in llama.cpp (not ggml_type, which is per-tensor).
 FILE_TYPE_NAMES: dict[int, str] = {
     0: "F32",
     1: "F16",
@@ -40,18 +41,22 @@ FILE_TYPE_NAMES: dict[int, str] = {
     16: "Q5_K_S",
     17: "Q5_K_M",
     18: "Q6_K",
-    26: "IQ2_XXS",
-    27: "IQ2_XS",
-    28: "IQ3_XXS",
-    29: "IQ1_S",
-    30: "IQ4_NL",
-    31: "IQ3_S",
-    32: "IQ2_S",
-    33: "IQ4_XS",
-    36: "BF16",
-    37: "Q4_0_4_4",
-    38: "Q4_0_4_8",
-    39: "Q4_0_8_8",
+    19: "IQ2_XXS",
+    20: "IQ2_XS",
+    21: "Q2_K_S",
+    22: "IQ3_XS",
+    23: "IQ3_XXS",
+    24: "IQ1_S",
+    25: "IQ4_NL",
+    26: "IQ3_S",
+    27: "IQ3_M",
+    28: "IQ2_S",
+    29: "IQ2_M",
+    30: "IQ4_XS",
+    31: "IQ1_M",
+    32: "BF16",
+    36: "TQ1_0",
+    37: "TQ2_0",
 }
 
 # Model family detection patterns (applied to filename, case-insensitive)
