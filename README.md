@@ -13,7 +13,7 @@ pip install gguf-peek
 Or from source:
 
 ```bash
-git clone https://github.com/OWNER/gguf-peek.git
+git clone https://github.com/go-redrock-software/gguf-peek.git
 cd gguf-peek
 pip install -e .
 ```

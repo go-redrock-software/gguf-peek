@@ -19,8 +19,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/OWNER/gguf-peek"
-Repository = "https://github.com/OWNER/gguf-peek"
+Homepage = "https://github.com/go-redrock-software/gguf-peek"
+Repository = "https://github.com/go-redrock-software/gguf-peek"
 
 [project.scripts]
 gguf-peek = "gguf_peek.cli:main"
